@@ -650,7 +650,7 @@ const oTh = el('oTh'), oTp = el('oTp'), oFl = el('oFl'), oMW = el('oMW'), oVolt 
 const pGrid = el('pGrid'), badge = el('badge'), bDot = el('bDot'), log = el('log'), bExp = el('bExp'), bRot = el('bRot');
 
 let cap = 1000, eff = 44, mag = 95, cool = 92, trit = 100;
-let exp = false, eAmt = 0, spin = true, off = false;
+let exp = true, eAmt = 1, spin = true, off = false;
 let rx = 0.45, ry = 0.58, zm = 0.98, trx = 0.45, try_ = 0.58, tzm = 0.98, camLerp = false;
 let t = 0, dg = false, lx = 0, ly = 0;
 let paused = false;
@@ -723,7 +723,7 @@ function flt(k) {
 
 function rst() {
   sCap.value = 1000; sEff.value = 44; sMag.value = 95; sCool.value = 92; sTrit.value = 100;
-  exp = false; setCam(0.45, 0.58, 0.98); bExp.className = ''; log.innerHTML = '';
+  exp = true; eAmt = 1; setCam(0.45, 0.58, 0.98); bExp.className = 'active'; log.innerHTML = '';
   lg('5-Stage ARC-X Converter online (440 MWe).');
   sync();
 }
