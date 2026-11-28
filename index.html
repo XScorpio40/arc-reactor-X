@@ -409,6 +409,99 @@
     .viewport-tools button { flex:1; }
   }
 
+
+/* ARC-X responsive phone + tablet refinement */
+@media (max-width: 680px) {
+  html, body { width:100%; min-width:0; overflow-x:hidden; }
+  body { min-height:100dvh; }
+  header {
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center; gap:8px;
+    padding:11px 12px;
+  }
+  .brand { justify-content:flex-start; min-width:0; }
+  header h1 { font-size:12px; letter-spacing:1.25px; }
+  #badge { justify-self:end; font-size:8px; padding:5px 7px; }
+  .pipeline {
+    grid-column:1 / -1; width:100%; gap:5px;
+    padding:7px 8px; font-size:9px; border-radius:7px;
+  }
+  .mission-strip {
+    padding:8px 11px; align-items:flex-start;
+    font-size:8px; gap:6px;
+  }
+  .mission-strip .readout { gap:7px 12px; }
+  .mission-strip .sim-tag { font-size:7px; }
+  .layout {
+    display:flex; flex-direction:column; width:100%;
+    min-height:0; overflow:visible; gap:0;
+  }
+  /* Put the reactor first: it is the main attraction on a phone. */
+  #vp {
+    order:0; width:100%; min-width:0;
+    height:clamp(370px, 62svh, 540px);
+    min-height:370px; max-height:540px; flex:none;
+    touch-action:none;
+  }
+  .panel, .panel.right {
+    order:1; width:100%; max-height:none; min-width:0;
+    overflow:visible; border:0;
+    border-bottom:1px solid var(--border);
+    padding:12px; gap:9px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+  }
+  .panel.right { order:2; border-top:1px solid var(--border); }
+  .panel h3 { grid-column:1 / -1; margin-top:5px; }
+  .slider-box { min-width:0; padding:8px; }
+  .slider-top { gap:5px; font-size:10px; }
+  .slider-top b { white-space:nowrap; font-size:10px; }
+  .grid2, .grid3, .tool-row, .stage-list,
+  .panel > button.reset, #log, #scope, #historyChart {
+    grid-column:1 / -1; min-width:0;
+  }
+  .grid2, .grid3, .tool-row { gap:7px; }
+  button { min-height:42px; padding:9px 7px; font-size:10px; }
+  button.reset { margin-top:2px; }
+  .card { min-width:0; padding:9px; }
+  .card strong { font-size:15px; }
+  .telemetry-grid { grid-column:1 / -1; }
+  .metric { min-width:0; }
+  .metric strong { font-size:13px; }
+  #scope { height:58px; }
+  #historyChart { height:90px; }
+  .viewport-tools {
+    left:8px; right:8px; bottom:42px;
+    max-width:none; display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+  }
+  .viewport-tools button { min-width:0; min-height:34px; padding:6px 4px; font-size:8px; }
+  .hint { bottom:9px; font-size:9px; padding:5px 9px; max-width:calc(100% - 16px); }
+  .hud-top { left:8px; right:8px; top:8px; gap:5px; }
+  .hud-tag { padding:5px 6px; font-size:7px; letter-spacing:.7px; }
+  .hud-tag b { font-size:8px; }
+  .hud-bottom { left:9px; bottom:88px; font-size:7px; }
+  #vp.scan-mode::after { left:9px; top:66px; font-size:8px; }
+}
+@media (max-width: 390px) {
+  header { grid-template-columns:minmax(0,1fr); }
+  .brand { justify-content:center; }
+  #badge { justify-self:center; }
+  .pipeline { justify-content:center; font-size:8px; }
+  .mission-strip .readout { display:grid; grid-template-columns:1fr 1fr; }
+  .panel, .panel.right { padding:10px; gap:7px; }
+  .slider-top { font-size:9px; }
+  .slider-top b { font-size:9px; }
+  .viewport-tools button { font-size:7px; }
+}
+@media (min-width: 681px) and (max-width: 1050px) {
+  #vp { min-width:0; height: min(68vh, 720px); }
+  .panel { min-width:0; }
+  .layout { grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr); }
+}
+
 </style>
 </head>
 <body>
