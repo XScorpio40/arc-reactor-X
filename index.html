@@ -301,6 +301,18 @@
 
   /* Cinematic aerospace HUD layer */
   #vp { isolation: isolate; }
+  /* Dedicated fullscreen reactor view */
+  #vp:fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border: 0;
+  }
+  #vp:fullscreen canvas#c {
+    width: 100% !important;
+    height: 100% !important;
+  }
   #vp::before {
     content: "";
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -1208,9 +1220,28 @@ document.getElementById('shotBtn').addEventListener('click',()=>{
   try{const a=document.createElement('a');a.download='ARC-X-reactor-capture.png';a.href=c.toDataURL('image/png');a.click();lg('Viewport image capture exported.');}
   catch(e){lg('Capture unavailable in this browser context.');}
 });
-document.getElementById('fullBtn').addEventListener('click',async()=>{
-  try{if(!document.fullscreenElement)await vp2.requestFullscreen();else await document.exitFullscreen();}
-  catch(e){lg('Fullscreen is not available in this browser.');}
+const fullBtn=document.getElementById('fullBtn');
+async function enterReactorFullscreen(){
+  try{
+    if(!document.fullscreenElement){
+      await vp2.requestFullscreen();
+      // Orientation lock is supported mainly by Android browsers, and requires fullscreen.
+      if(screen.orientation && typeof screen.orientation.lock==='function'){
+        try{await screen.orientation.lock('landscape');}
+        catch(e){lg('Fullscreen active. Automatic landscape rotation is not supported by this device/browser.');}
+      }else{
+        lg('Fullscreen active. Rotate your device to landscape for the widest view.');
+      }
+    }else{
+      await document.exitFullscreen();
+    }
+  }catch(e){lg('Fullscreen is not available in this browser.');}
+}
+fullBtn.addEventListener('click',enterReactorFullscreen);
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement && screen.orientation && typeof screen.orientation.unlock==='function'){
+    try{screen.orientation.unlock();}catch(e){}
+  }
 });
 vp2.addEventListener('dblclick',()=>setCam(.45,.58,.98));
 // Pointer events add touch support while retaining the original mouse controls.
